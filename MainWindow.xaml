@@ -1,0 +1,54 @@
+<Window x:Class="ClipboardLinePaster.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="行粘贴工具" Height="190" Width="450"
+        Background="#1E1E1E" Foreground="#00FF00"
+        WindowStyle="None" AllowsTransparency="True"
+        Topmost="True" ShowInTaskbar="True"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        ResizeMode="NoResize">
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Name="StatusText" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       Foreground="#00FF00"
+                       TextAlignment="Center"
+                       Margin="20,10,20,0"
+                       Text="等待复制内容..."/>
+            
+            <TextBlock FontSize="11" 
+                       Foreground="#888888"
+                       TextAlignment="Center"
+                       Margin="20,10,20,0"
+                       Text="左键拖动窗口 | 复制多行内容后按 Ctrl+V 逐行粘贴"/>
+            
+            <CheckBox Name="AutoEnterCheckBox"
+                      Foreground="#00FF00"
+                      HorizontalAlignment="Center"
+                      Margin="20,8,20,0"
+                      Content="粘贴后自动回车"
+                      FontSize="11"/>
+            
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,10">
+                <Button Name="StartBtn" Click="StartBtn_Click" 
+                        Background="#00FF00" Foreground="#000000" 
+                        Padding="15,8" FontWeight="Bold" Cursor="Hand"
+                        FontSize="12"
+                        Content="启用"
+                        Margin="0,0,10,0"/>
+                <Button Name="StopBtn" Click="StopBtn_Click" 
+                        Background="#FF6600" Foreground="#FFFFFF" 
+                        Padding="15,8" FontWeight="Bold" Cursor="Hand"
+                        FontSize="12"
+                        Content="禁用"
+                        Margin="0,0,10,0"/>
+                <Button Name="CloseBtn" Click="CloseBtn_Click" 
+                        Background="#FF4444" Foreground="#FFFFFF" 
+                        Padding="15,8" FontWeight="Bold" Cursor="Hand"
+                        FontSize="12"
+                        Content="关闭"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
